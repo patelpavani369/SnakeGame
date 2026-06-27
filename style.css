@@ -1,0 +1,126 @@
+:root{
+  --bg:#04040b;
+  --panel: rgba(10,12,20,0.6);
+  --neon1: #00f0ff;
+  --neon2: #a14bff;
+  --neon3: #00ff9d;
+  --muted: #99a7bd;
+  --glass: rgba(255,255,255,0.03);
+  --card: linear-gradient(180deg, rgba(12,14,24,0.92), rgba(6,7,10,0.70));
+  --glow: 0 0 34px rgba(161,75,255,0.12), 0 0 90px rgba(0,240,255,0.06);
+  --radius:16px;
+  --ui-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family:var(--ui-font);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(800px 400px at 8% 8%, rgba(161,75,255,0.04), transparent 8%),
+    radial-gradient(800px 400px at 92% 92%, rgba(0,240,255,0.02), transparent 6%),
+    var(--bg);
+  color:#dff6ff;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* Layout */
+#app{display:flex;flex-direction:column;min-height:100vh}
+header.hud{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;margin:18px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.012), rgba(255,255,255,0.008));box-shadow:var(--glow);backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.03)}
+.hud-left{display:flex;gap:16px;align-items:center}
+.hud-item .label{font-size:11px;color:var(--muted);letter-spacing:0.08em}
+.hud-item .value{font-size:20px;font-weight:800;color:#fff}
+.hud-center .speed{font-size:13px;color:var(--muted)}
+.hud-right{display:flex;gap:8px;align-items:center}
+
+/* Game area */
+#game-area{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:12px}
+#game-canvas{
+  width:100%;
+  height:100%;
+  max-width:1200px;
+  max-height:760px;
+  border-radius:20px;
+  box-shadow:
+    0 26px 80px rgba(0,0,0,0.6),
+    inset 0 0 160px rgba(8,6,16,0.9),
+    0 0 60px rgba(161,75,255,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.008), rgba(255,255,255,0.002));
+  border:1px solid rgba(255,255,255,0.03);
+  display:block;
+  touch-action: none;
+}
+
+/* Overlays & Cards */
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:40;pointer-events:none;opacity:0;transition:opacity .28s cubic-bezier(.2,.9,.3,1)}
+.overlay.visible{pointer-events:auto;opacity:1}
+.card{min-width:320px;padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--glass);box-shadow:var(--glow);text-align:center;backdrop-filter: blur(10px)}
+.card.small{min-width:260px}
+.neon-card{background:linear-gradient(180deg, rgba(10,12,20,0.94), rgba(6,7,10,0.78));}
+
+/* Logo & CTA */
+.logo{font-size:48px;margin:6px 0;color:transparent;background:linear-gradient(90deg,var(--neon1),var(--neon2));-webkit-background-clip:text;background-clip:text;letter-spacing:1px}
+.tagline{color:var(--muted);margin-bottom:14px}
+
+/* Buttons */
+.btn{padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e9fbff;cursor:pointer;transition:all .18s;box-shadow:none;font-weight:700}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn.primary{background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#080318;box-shadow:0 12px 60px rgba(161,75,255,0.12)}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04)}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:10px}
+
+/* Play pulse */
+.pulse{animation:ctaPulse 2.4s ease-in-out infinite}
+@keyframes ctaPulse{
+  0%{transform:translateY(0);box-shadow:0 8px 30px rgba(161,75,255,0.10)}
+  50%{transform:translateY(-6px);box-shadow:0 30px 80px rgba(161,75,255,0.18)}
+  100%{transform:translateY(0);box-shadow:0 8px 30px rgba(161,75,255,0.10)}
+}
+
+/* Settings */
+.settings{display:flex;align-items:center;gap:10px}
+.switch{position:relative;display:inline-block;width:42px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.03);transition:.18s;border-radius:24px;border:1px solid rgba(255,255,255,0.02)}
+.slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:transform .18s}
+.switch input:checked + .slider{background:linear-gradient(90deg,var(--neon1),var(--neon2))}
+.switch input:checked + .slider:before{transform:translateX(18px)}
+
+/* Controls panel */
+.controls-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.difficulty-buttons{display:flex;gap:8px}
+.diff-btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--muted);cursor:pointer;transition:all .12s}
+.diff-btn.active{background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#050612;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+
+/* Touch controls */
+.touch-controls{position:absolute;bottom:20px;left:20px;display:flex;gap:14px;align-items:center;z-index:30}
+.dpad{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mid-row{display:flex;gap:8px;align-items:center}
+.touch-btn{width:56px;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#e9fbff;display:flex;align-items:center;justify-content:center;font-size:18px;backdrop-filter: blur(6px);box-shadow: 0 8px 30px rgba(0,0,0,0.5);transition:transform .08s, box-shadow .08s}
+.touch-btn.arrow{width:64px;height:64px;font-size:20px;border-radius:12px}
+.touch-btn:active, .touch-btn.active{transform:scale(.96);box-shadow:0 6px 22px rgba(0,0,0,0.6)}
+.right-controls{display:flex;flex-direction:column;gap:8px}
+
+/* Footer */
+.footer{margin:18px;padding:10px;border-radius:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* GameOver screen */
+.score-line{font-size:18px;margin:8px 0;color:#e9fbff}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:12px}
+
+/* Responsive */
+@media (max-width:720px){
+  header.hud{margin:8px;border-radius:12px;padding:8px}
+  #game-canvas{max-width:100%;max-height:62vh;border-radius:12px}
+  .touch-controls{left:12px;bottom:12px}
+  .touch-btn{width:50px;height:50px}
+}
+
+/* small helper */
+.hidden{display:none}

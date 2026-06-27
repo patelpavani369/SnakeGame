@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Snake — Futuristic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="overlay visible">
+      <div class="card neon-card">
+        <h1 class="logo">Neon Snake</h1>
+        <p class="tagline">Futuristic • Fluid • Addictive</p>
+
+        <div class="controls-row">
+          <label>Difficulty</label>
+          <div class="difficulty-buttons" role="tablist" aria-label="Difficulty">
+            <button data-diff="easy" class="diff-btn">Easy</button>
+            <button data-diff="medium" class="diff-btn active" aria-selected="true">Medium</button>
+            <button data-diff="hard" class="diff-btn">Hard</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <label>Settings</label>
+          <div class="settings">
+            <label class="switch">
+              <input id="toggle-sound" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+            <span class="small-label">Sound</span>
+
+            <label class="switch">
+              <input id="toggle-particles" type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+            <span class="small-label">Particles</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="play-btn" class="btn primary pulse">Play Game</button>
+          <button id="howto-btn" class="btn ghost">How to Play</button>
+        </div>
+
+        <div class="meta">
+          <div>Use arrow keys or on-screen buttons. Pause: P</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO -->
+    <div id="howto-screen" class="overlay">
+      <div class="card neon-card small">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Guide the neon snake to eat glowing food.</li>
+          <li>Avoid walls and yourself — collisions end the run.</li>
+          <li>Difficulty affects speed. Use touch or keyboard controls.</li>
+        </ul>
+        <div style="text-align:center">
+          <button id="howto-close" class="btn primary">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <header id="hud" class="hud neon-card">
+      <div class="hud-left">
+        <div class="hud-item">
+          <div class="label">SCORE</div>
+          <div id="score" class="value">0</div>
+        </div>
+        <div class="hud-item">
+          <div class="label">HIGH</div>
+          <div id="highscore" class="value">0</div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="speed-label" class="speed">Speed: <span id="speed-value">Medium</span></div>
+      </div>
+
+      <div class="hud-right">
+        <button id="pause-btn" class="btn small">Pause</button>
+        <button id="restart-btn" class="btn small ghost">Restart</button>
+      </div>
+    </header>
+
+    <!-- GAME AREA -->
+    <main id="game-area">
+      <canvas id="game-canvas" aria-label="Neon Snake game"></canvas>
+
+      <!-- TOUCH CONTROLS -->
+      <div id="touch-controls" class="touch-controls" aria-hidden="false">
+        <div class="dpad" role="group" aria-label="Direction controls">
+          <button data-dir="up" class="touch-btn arrow up">▲</button>
+          <div class="mid-row">
+            <button data-dir="left" class="touch-btn arrow left">◄</button>
+            <button data-dir="down" class="touch-btn arrow down">▼</button>
+            <button data-dir="right" class="touch-btn arrow right">►</button>
+          </div>
+        </div>
+        <div class="right-controls">
+          <button id="touch-pause" class="touch-btn control">⏸</button>
+          <button id="touch-restart" class="touch-btn control">⟲</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- GAME OVER -->
+    <div id="gameover-screen" class="overlay">
+      <div class="card neon-card">
+        <h2>Game Over</h2>
+        <div class="score-line">Score: <span id="final-score">0</span></div>
+        <div class="score-line">Best: <span id="final-high">0</span></div>
+        <div class="actions">
+          <button id="restart-from-over" class="btn primary">Play Again</button>
+          <button id="back-to-menu" class="btn ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer neon-card small">Neon Snake — Futuristic — No assets required</footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
